@@ -1,7 +1,7 @@
 # AgriFlow Oracle Network
 
 <p align="center">
-  <a href="https://stellar-agriflow.vercel.app">
+  <a href="https://agriflow-oracle-dashboard.vercel.app">
     <img src="./logo.svg" alt="AgriFlow Protocol Logo" width="130" height="130" />
   </a>
 </p>
@@ -45,8 +45,8 @@ AgriFlow is an **early-stage, testnet-only** project. Here is what works today a
 | Component | Status |
 | :--- | :--- |
 | Soroban contracts (`agri-price-feed`, `weather-risk-oracle`, `oracle-staking`) | ✅ Implemented, 21 unit tests passing, `clippy -D warnings` clean |
-| Testnet deployment | ✅ Redeployed on 2026-12-08 from current `main` (includes the 2026-11-05 → 2026-11-10 security fixes). One reporter/operator is registered with 5,000 test XLM staked. The price and weather values on-chain are **manual test seeds**, not live market or satellite data. |
-| Oracle relayer (`services/oracle-relayer`) | 🟡 Data providers, aggregation, circuit breaker, Soroban tx pipeline and Prometheus exporter are implemented and unit-tested; it does not run continuously against testnet yet |
+| Testnet deployment | ✅ Redeployed on 2026-12-08 from current `main` (includes the 2026-11-05 → 2026-11-10 security fixes). One reporter/operator is registered with 5,000 test XLM staked. Weather reports for all 5 basins come from live Open-Meteo data via the relayer; the single MAIZE price on-chain is a **manual test seed**. |
+| Oracle relayer (`services/oracle-relayer`) | 🟡 Submits live Open-Meteo weather observations to `WeatherRiskOracle` (signed `report_weather` txs), every 6 hours via the [Oracle Relayer workflow](.github/workflows/oracle-relayer.yml). Commodity prices come from a **static reference table** and are not submitted until a real market data source is wired in |
 | Transaction signing | 🟡 Software Ed25519 signer. `HsmMockSigner` is an interface stub — **no hardware HSM / Nitro Enclave is in use** |
 | TypeScript SDK (`packages/oracle-sdk`) | 🟡 Price/weather reads and analytics are implemented. `OracleStakingClient` is currently an **in-memory mock** and does not read the staking contract |
 | Dashboard (`apps/oracle-dashboard`) | 🟡 Links to the live contracts; staking table and policy simulator use **mock data** |
@@ -77,6 +77,10 @@ All three Soroban smart contracts are deployed and initialized on the **Stellar 
 - **Staking `set_stake_token`** (native XLM SAC): [`22f7f9ba8c...`](https://stellar.expert/explorer/testnet/tx/22f7f9ba8cffdaf209788d6d24c6ae737ce4ae45de52d2868b1874cbeb1ead37)
 - **Staking `register_operator`** (5,000 XLM): [`c346cb320b...`](https://stellar.expert/explorer/testnet/tx/c346cb320becd4367b32398b396e45cc5b08e544829faa3d9e47055a0d15036f)
 - **Staking `record_report`**: [`aff1b082a7...`](https://stellar.expert/explorer/testnet/tx/aff1b082a7c80f3f3b11fa3d6bceb8507f9e119398b6787b6546cb63e4ad8283)
+
+Relayer submissions after this deployment, e.g. the first live Open-Meteo cycle: [`d231d8af0e...`](https://stellar.expert/explorer/testnet/tx/d231d8af0e1e1fee76ead1145c04d624e7b5632f22c0a1e7c76506d8edc1aac7) (NG_KANO), [`00aebc681c...`](https://stellar.expert/explorer/testnet/tx/00aebc681cd99d12d1a87414d25a233912599f2485da1f73ff119fa79e33dbf6) (KE_RIFT), [`e806182769...`](https://stellar.expert/explorer/testnet/tx/e806182769881f7f578fe6c357129b0e1f3fbf2c427c569b4ae4867714fbb49e) (GH_ASHANTI), [`7c94011c51...`](https://stellar.expert/explorer/testnet/tx/7c94011c5140826fdc316e2787be1dbb25b1bd5de8402f76d7ea7fc7f9d7b937) (CI_SASSANDRA), [`725e3fa99f...`](https://stellar.expert/explorer/testnet/tx/725e3fa99f993f7a0af2408f7c5a6e534c73a96550ca72b41ee92d3004340fac) (BR_MATO_GROSSO). See the [contract's history](https://stellar.expert/explorer/testnet/contract/CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK) for later cycles.
+
+Live dashboard: **https://agriflow-oracle-dashboard.vercel.app**
 
 The first deployment (2026-11-03/04) used contracts `CDE2KRZ2…GEI7`, `CCC6PHP7…PHN` and `CCFDDSJP…ODN`. Those are superseded and should not be used.
 

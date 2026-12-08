@@ -38,6 +38,6 @@ export class RelayerSigner {
    * Signs arbitrary transaction message payload
    */
   sign(data: Buffer): Buffer {
-    return this.keypair.sign(data);
+    return Buffer.from(this.keypair.sign(data));
   }
 }

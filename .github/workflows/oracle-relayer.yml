@@ -1,0 +1,56 @@
+name: Oracle Relayer (Testnet)
+
+# Runs one relayer cycle on a schedule: fetches Open-Meteo observations for each
+# agricultural basin and submits them to the WeatherRiskOracle contract on testnet.
+# Requires the repository secret REPORTER_SECRET_KEY (an authorized testnet reporter).
+# Without the secret the job runs in dry-run mode and submits nothing.
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: oracle-relayer
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  relay:
+    name: Relay weather observations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9.15.9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: |
+          pnpm --filter @agriflow/types build
+          pnpm --filter @agriflow/oracle-relayer build
+
+      - name: Run relayer cycle
+        working-directory: services/oracle-relayer
+        env:
+          RUN_ONCE: 'true'
+          SOROBAN_RPC_URL: https://soroban-testnet.stellar.org
+          STELLAR_NETWORK_PASSPHRASE: Test SDF Network ; September 2015
+          WEATHER_ORACLE_CONTRACT_ID: CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK
+          REPORTER_SECRET_KEY: ${{ secrets.REPORTER_SECRET_KEY }}
+        run: node dist/index.js

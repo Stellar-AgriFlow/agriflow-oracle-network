@@ -6,6 +6,8 @@ export interface WeatherSample {
   historicalAvgRainfallMm: number;
   droughtIndex: number;
   extremeTempFlag: boolean;
+  /** 'open-meteo' for a live observation, 'fallback' when the API call failed and baseline values were used */
+  source?: 'open-meteo' | 'fallback';
 }
 
 interface RegionCoordinates {
@@ -60,6 +62,7 @@ export class WeatherDataProvider {
             historicalAvgRainfallMm: r.historicalAvgMm,
             droughtIndex,
             extremeTempFlag: extremeTemp,
+            source: 'open-meteo',
           });
         } else {
           // Graceful fallback to baseline
@@ -80,6 +83,7 @@ export class WeatherDataProvider {
       historicalAvgRainfallMm: r.historicalAvgMm,
       droughtIndex: 0,
       extremeTempFlag: false,
+      source: 'fallback',
     };
   }
 }

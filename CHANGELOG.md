@@ -9,7 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Oracle relayer now submits signed `report_weather` transactions to the testnet `WeatherRiskOracle` contract using live Open-Meteo observations (`services/oracle-relayer/src/submitter.ts`). Samples that fell back to baseline values are skipped, and commodity prices from the static reference table are not submitted. Without `REPORTER_SECRET_KEY` the relayer runs in dry-run mode.
+- Scheduled `Oracle Relayer (Testnet)` workflow that runs one relayer cycle every 6 hours.
+- Oracle dashboard deployed to https://agriflow-oracle-dashboard.vercel.app.
+
 ### Changed
+- `@stellar/stellar-sdk` in the relayer upgraded from 12.x to 17.4.0, which is needed to parse testnet protocol 30 responses.
 - Redeployed all three contracts to Stellar Testnet from current `main`, including the security fixes from 2026-11-05 → 2026-11-10. New IDs: `AgriPriceFeedContract` `CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS`, `WeatherRiskOracleContract` `CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK`, `OracleStakingContract` `CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ`. All references in docs, config, SDK defaults, dashboard and tests were updated. The 0.1.0 IDs below are superseded.
 
 ### Fixed
