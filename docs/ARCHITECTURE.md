@@ -53,7 +53,7 @@ The AgriFlow Oracle Network is a decentralized, tamper-resistant commodity bench
 
 ## 2. Core Smart Contracts
 
-### 2.1 AgriPriceFeedContract (`CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7`)
+### 2.1 AgriPriceFeedContract (`CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS`)
 - **Key Methods**:
   - `init(admin, base_currency)`: Establishes base accounting currency (`USD`).
   - `set_price(reporter, commodity, price, confidence)`: Submits verified benchmark rate.
@@ -61,14 +61,14 @@ The AgriFlow Oracle Network is a decentralized, tamper-resistant commodity bench
   - `get_price_safe(commodity, max_staleness)`: Rejects prices older than specified SLA (e.g., 3600s).
   - `calculate_twap(commodity, window_seconds)`: Computes Time-Weighted Average Price across observations.
 
-### 2.2 WeatherRiskOracleContract (`CCC6PHP7LADEVOW4AOLSRXHC6WOK2LW3ZJQX4EEYKR42GR3HXNSFIPHN`)
+### 2.2 WeatherRiskOracleContract (`CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK`)
 - **Key Methods**:
   - `init(admin)`: Initializes state and reporter authorization lists.
   - `update_metrics(reporter, region, rainfall, drought_index, temp)`: Commits satellite sensor telemetry.
   - `check_drought_trigger(region, threshold)`: Evaluates boolean condition for programmatic policy payout.
   - `check_flood_trigger(region, threshold)`: Evaluates excess precipitation condition.
 
-### 2.3 OracleStakingContract (`CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN`)
+### 2.3 OracleStakingContract (`CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ`)
 - **Key Methods**:
   - `register_operator(operator, amount)`: Locks initial collateral (minimum 5,000 XLM).
   - `request_unbond(operator, amount)`: Places funds in 17,280-ledger unbonding delay queue.

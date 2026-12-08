@@ -36,7 +36,7 @@ agriflow-node register \
   --secret "SCXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" \
   --stake 5000 \
   --rpc-url "https://soroban-testnet.stellar.org" \
-  --contract-id "CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN"
+  --contract-id "CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ"
 
 # Start automated reporting daemon
 agriflow-node start \

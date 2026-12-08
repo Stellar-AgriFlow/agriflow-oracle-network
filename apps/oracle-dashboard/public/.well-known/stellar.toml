@@ -27,17 +27,17 @@ DESC = "AgriFlow primary relayer and reporter account (testnet)"
 # ==========================================
 
 [[CONTRACTS]]
-CONTRACT_ID = "CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7"
+CONTRACT_ID = "CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS"
 NAME = "AgriPriceFeedContract"
 DESC = "Decentralized agricultural commodity benchmark price oracle for Maize, Wheat, Cocoa, Coffee, Soybeans, and Fertilizer on Soroban"
 
 [[CONTRACTS]]
-CONTRACT_ID = "CCC6PHP7LADEVOW4AOLSRXHC6WOK2LW3ZJQX4EEYKR42GR3HXNSFIPHN"
+CONTRACT_ID = "CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK"
 NAME = "WeatherRiskOracleContract"
 DESC = "Parametric weather and drought risk index oracle with automatic programmatic insurance payout triggers on Soroban"
 
 [[CONTRACTS]]
-CONTRACT_ID = "CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN"
+CONTRACT_ID = "CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ"
 NAME = "OracleStakingContract"
 DESC = "Decentralized economic security contract with validator collateral staking (5,000 XLM), unbonding delay, and deviance slashing on Soroban"
 
