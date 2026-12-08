@@ -24,9 +24,9 @@ import { SeasonalHarvestChart } from '../components/SeasonalHarvestChart';
 import { OracleStakingSection } from '../components/OracleStakingSection';
 
 const CONTRACTS = {
-  priceFeed: 'CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7',
-  weatherOracle: 'CCC6PHP7LADEVOW4AOLSRXHC6WOK2LW3ZJQX4EEYKR42GR3HXNSFIPHN',
-  staking: 'CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN',
+  priceFeed: 'CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS',
+  weatherOracle: 'CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK',
+  staking: 'CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ',
   admin: 'GCL7UUKY7EE3OL5ROR3V3PFPRONI7RBCJ5S5BRFF4SO5LBDUH3QEXBTY',
 };
 
@@ -525,7 +525,7 @@ export default function OracleDashboard() {
 use soroban_sdk::{symbol_short, Address, Env};
 
 pub fn evaluate_loan_collateral(env: &Env, oracle_address: &Address, bushels: i128) -> i128 {
-    // Contract ID on Testnet: CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7
+    // Contract ID on Testnet: CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS
     let oracle = AgriPriceFeedContractClient::new(env, oracle_address);
     
     // Query verified price with 1-hour max staleness SLA
@@ -541,8 +541,8 @@ pub fn evaluate_loan_collateral(env: &Env, oracle_address: &Address, bushels: i1
 {`import { AgriOracleClient, OracleStakingClient } from '@agriflow/oracle-sdk';
 
 const oracle = new AgriOracleClient({
-  priceFeedContractId: 'CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7',
-  weatherOracleContractId: 'CCC6PHP7LADEVOW4AOLSRXHC6WOK2LW3ZJQX4EEYKR42GR3HXNSFIPHN',
+  priceFeedContractId: 'CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS',
+  weatherOracleContractId: 'CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK',
 });
 
 // Fetch latest Maize benchmark
@@ -551,7 +551,7 @@ console.log(maize.formattedPrice); // "$4.42"
 
 // Inspect staking & slashing collateral
 const staking = new OracleStakingClient({
-  contractId: 'CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN',
+  contractId: 'CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ',
   networkPassphrase: 'Test SDF Network ; September 2015',
   rpcUrl: 'https://soroban-testnet.stellar.org',
 });

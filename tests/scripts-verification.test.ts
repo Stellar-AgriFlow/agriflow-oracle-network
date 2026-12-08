@@ -30,9 +30,9 @@ describe('Operational & Benchmarking Scripts Suite', () => {
   it('validates testnet contract addresses and RPC configuration', () => {
     const cfg = getContractVerificationConfig();
     expect(cfg.allDeployed).toBe(true);
-    expect(cfg.priceFeedContract).toBe('CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7');
-    expect(cfg.weatherOracleContract).toBe('CCC6PHP7LADEVOW4AOLSRXHC6WOK2LW3ZJQX4EEYKR42GR3HXNSFIPHN');
-    expect(cfg.stakingContract).toBe('CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN');
+    expect(cfg.priceFeedContract).toBe('CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS');
+    expect(cfg.weatherOracleContract).toBe('CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK');
+    expect(cfg.stakingContract).toBe('CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ');
     expect(cfg.rpcEndpoint).toBe('https://soroban-testnet.stellar.org');
   });
 });

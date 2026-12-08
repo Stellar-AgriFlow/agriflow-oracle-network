@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Changed
+- Redeployed all three contracts to Stellar Testnet from current `main`, including the security fixes from 2026-11-05 → 2026-11-10. New IDs: `AgriPriceFeedContract` `CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS`, `WeatherRiskOracleContract` `CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK`, `OracleStakingContract` `CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ`. All references in docs, config, SDK defaults, dashboard and tests were updated. The 0.1.0 IDs below are superseded.
+
+### Fixed
+- Removed duplicated `#![cfg(test)]` attributes in contract test modules so `cargo clippy --all-targets -D warnings` passes.
+- README: replaced an invalid staking transaction link with the real `initialize` transaction, listed every testnet transaction by its actual function, and corrected the contract test count (21).
+
+### Changed
+- README: added a Project Status section that separates implemented features from mocked ones (staking SDK client, dashboard staking data, HSM signer).
+- Docs and `stellar.toml`: hardware enclave signing is now described as planned, not in use.
+- SECURITY.md: GitHub Private Vulnerability Reporting is the reporting channel; removed the unreachable noreply contact and the unbacked bounty promise; set realistic response targets.
+- CONTRIBUTING.md: added Stellar Wave contributor guidelines (labels, assignment, PR and review expectations).
+
 ## [0.1.0] - 2026-11-04
 
 ### Added

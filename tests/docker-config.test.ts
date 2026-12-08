@@ -13,8 +13,8 @@ describe('Docker & Container Orchestration Suite', () => {
     expect(content).toContain('oracle-relayer:');
     expect(content).toContain('oracle-dashboard:');
     expect(content).toContain('prometheus:');
-    expect(content).toContain('CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7');
-    expect(content).toContain('CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN');
+    expect(content).toContain('CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS');
+    expect(content).toContain('CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ');
   });
 
   it('validates Dockerfile.relayer and Dockerfile.dashboard exist', () => {

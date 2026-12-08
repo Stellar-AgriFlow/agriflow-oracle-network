@@ -17,13 +17,13 @@ describe('SEP-0001 stellar.toml Specification', () => {
   it('contains all 3 deployed Soroban oracle contracts', () => {
     const content = fs.readFileSync(tomlPath, 'utf8');
 
-    expect(content).toContain('CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7');
+    expect(content).toContain('CDPNYD5ZF4HRQYF5CVWDD6DK5CTKYKXYOKE67JIIJCQVRMIGKJL2ANNS');
     expect(content).toContain('AgriPriceFeedContract');
 
-    expect(content).toContain('CCC6PHP7LADEVOW4AOLSRXHC6WOK2LW3ZJQX4EEYKR42GR3HXNSFIPHN');
+    expect(content).toContain('CC4QXMZ35WFW5TXU7WD56BGSB5O27GC6AAJALM35KQ76RC4NWXPTJMMK');
     expect(content).toContain('WeatherRiskOracleContract');
 
-    expect(content).toContain('CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN');
+    expect(content).toContain('CCINIBRKMZK2J5SFXV3FXS5Q2ALCQ6C6DSUFMD5OEIVA7LLWGIKEX5AQ');
     expect(content).toContain('OracleStakingContract');
   });
 

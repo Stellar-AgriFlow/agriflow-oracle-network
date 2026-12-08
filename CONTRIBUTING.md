@@ -110,6 +110,31 @@ agriflow-oracle-network/
 
 ---
 
+## 🌊 Stellar Wave Contributors
+
+This repository takes part in the [Drips Stellar Wave](https://www.drips.network/wave) program.
+
+**Finding an issue**
+- Wave-eligible issues carry the `Stellar Wave` label and one complexity label: `complexity: trivial`, `complexity: small`, `complexity: medium` or `complexity: large`.
+- `good first issue` marks tasks that need no prior Soroban experience.
+
+**Getting assigned**
+- Request the issue through the Drips Wave app, or comment on the issue with a short plan (2–3 sentences on your approach).
+- One open Wave issue per contributor at a time. If an assigned issue sees no progress for 7 days, it may be reassigned.
+- Don't open a PR for an issue that is assigned to someone else.
+
+**Submitting**
+- Branch from `main` and reference the issue in the PR description (`Closes #<number>`).
+- Keep the PR to the scope of the issue. Unrelated refactors or formatting churn will be asked to move to a separate PR.
+- All CI checks must pass: `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`, and `pnpm test`.
+- You must understand and be able to explain every line you submit. AI-assisted code is fine; untested or unexplained AI-generated code is not and will be closed, in line with the Drips Wave rules.
+
+**Review**
+- Maintainers aim to give a first review within 3 business days. First-time contributors' CI runs need maintainer approval, which happens during that review.
+- An issue is marked resolved in Drips once its PR is merged.
+
+---
+
 ## 🔒 Security
 
 For security vulnerabilities, please refer to [SECURITY.md](./SECURITY.md) and do not open public GitHub issues.
