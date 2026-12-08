@@ -21,11 +21,10 @@ If you believe you have discovered a security vulnerability in:
 - Telemetry relayer daemon, TWAP workers, or consensus engines (`services/oracle-relayer`)
 - Client SDKs (`packages/oracle-sdk`)
 
-**Please DO NOT open a public issue.** Instead, submit your report securely to our security coordination team:
+**Please DO NOT open a public issue.** Instead, report it privately through GitHub:
 
-- **Lead Maintainer & Security Contact**: `LaPoshBaby@users.noreply.github.com`
-- **PGP Key**: Fingerprint `9A2F 48B1 7D0C E63F 851A 42CB 7E39 01FD`
-- **GitHub Security**: Submit a confidential report directly via GitHub Private Vulnerability Reporting under repository Security.
+- **[Report a vulnerability](https://github.com/Stellar-AgriFlow/agriflow-oracle-network/security/advisories/new)** (GitHub Private Vulnerability Reporting). This is the only supported channel; reports reach the maintainers privately and can be turned into a coordinated advisory.
+- **Maintainer**: [@LaPoshBaby](https://github.com/LaPoshBaby)
 
 ### What to Include in Your Report
 1. Detailed description of the vulnerability and attack vector.
@@ -33,14 +32,16 @@ If you believe you have discovered a security vulnerability in:
 3. Estimated exploitability and economic risk (e.g. potential for deviance manipulation, collateral drainage, or replay attacks).
 4. Any proposed remediations or patches.
 
-## Vulnerability Handling Timeline & SLAs
+## Response Targets
 
-- **Initial Acknowledgment**: Within 24 hours of receiving the report.
-- **Triage & Severity Assessment**: Within 48 hours.
-- **Status Updates**: At least every 72 hours until resolution.
-- **Fix & Public Disclosure**: Coordinated release within 14 days, allowing operators sufficient window to upgrade node collaterals and contract instances.
+AgriFlow is maintained by a small team, so these are best-effort targets:
 
-## Bug Bounty Program
+- **Acknowledgment**: within 3 business days.
+- **Triage & severity assessment**: within 7 days.
+- **Status updates**: at least weekly until resolved.
+- **Disclosure**: coordinated with the reporter once a fix is merged and the testnet contracts are redeployed, and no later than 90 days after the report.
 
-High-severity vulnerabilities that identify novel economic exploits, Soroban state corruption, or cryptographic attestation bypasses are eligible for discretionary rewards sponsored through our ecosystem security fund.
+## Rewards
+
+AgriFlow does not run a paid bug bounty program at this time. Valid reports are credited in the published advisory and in [CHANGELOG.md](./CHANGELOG.md) unless you ask to stay anonymous.
 

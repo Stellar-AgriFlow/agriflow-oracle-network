@@ -38,23 +38,44 @@ It bridges global agricultural commodity exchanges (CBOT, ICE, World Bank) and s
 
 ---
 
-## 🚀 Live Stellar Testnet Deployments
+## 🧭 Project Status (read this first)
 
-All three Soroban smart contracts are live, fully initialized, and actively receiving verified data on the **Stellar Testnet**:
+AgriFlow is an **early-stage, testnet-only** project. Here is what works today and what is still simulated:
+
+| Component | Status |
+| :--- | :--- |
+| Soroban contracts (`agri-price-feed`, `weather-risk-oracle`, `oracle-staking`) | ✅ Implemented, 21 unit tests passing, `clippy -D warnings` clean |
+| Testnet deployment | ⚠️ Deployed and initialized on 2026-11-03/04 with one price update and one weather update. The deployed WASM **predates** the security fixes merged on 2026-11-05 → 2026-11-10 and needs a redeploy. |
+| Oracle relayer (`services/oracle-relayer`) | 🟡 Data providers, aggregation, circuit breaker, Soroban tx pipeline and Prometheus exporter are implemented and unit-tested; it does not run continuously against testnet yet |
+| Transaction signing | 🟡 Software Ed25519 signer. `HsmMockSigner` is an interface stub — **no hardware HSM / Nitro Enclave is in use** |
+| TypeScript SDK (`packages/oracle-sdk`) | 🟡 Price/weather reads and analytics are implemented. `OracleStakingClient` is currently an **in-memory mock** and does not read the staking contract |
+| Dashboard (`apps/oracle-dashboard`) | 🟡 Links to the live contracts; staking table and policy simulator use **mock data** |
+
+Turning the 🟡 items into real, on-chain integrations is the main focus of open issues — see [Contributing via Stellar Wave](#-contributing-via-stellar-wave).
+
+---
+
+## 🚀 Stellar Testnet Deployments
+
+All three Soroban smart contracts are deployed and initialized on the **Stellar Testnet**:
 
 | Smart Contract | Contract ID | Explorer Link | Function |
 | :--- | :--- | :--- | :--- |
 | **`AgriPriceFeedContract`** | `CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7` | [Stellar Expert Explorer](https://stellar.expert/explorer/testnet/contract/CDE2KRZ2ZYZ2B7RT4BA4IPMTHBMUROWSSBCG2RGXM6MDS5GGAKR3GEI7) | Spot commodity benchmarks, TWAP, and staleness SLAs |
 | **`WeatherRiskOracleContract`** | `CCC6PHP7LADEVOW4AOLSRXHC6WOK2LW3ZJQX4EEYKR42GR3HXNSFIPHN` | [Stellar Expert Explorer](https://stellar.expert/explorer/testnet/contract/CCC6PHP7LADEVOW4AOLSRXHC6WOK2LW3ZJQX4EEYKR42GR3HXNSFIPHN) | Regional rainfall, drought & flood parametric indices |
 | **`OracleStakingContract`** | `CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN` | [Stellar Expert Explorer](https://stellar.expert/explorer/testnet/contract/CCFDDSJPQS3IKRT553NDGTQDLFIIR4TAF7JU6MFYCEELPGTSBG7YQODN) | Validator collateral staking, unbonding queue & slashing |
-| **Primary Reporter Node** | `GCL7UUKY7EE3OL5ROR3V3PFPRONI7RBCJ5S5BRFF4SO5LBDUH3QEXBTY` | [Stellar Expert Explorer](https://stellar.expert/explorer/testnet/account/GCL7UUKY7EE3OL5ROR3V3PFPRONI7RBCJ5S5BRFF4SO5LBDUH3QEXBTY) | Hardware Nitro Enclave Authorized Attestation Signer |
+| **Primary Reporter Node** | `GCL7UUKY7EE3OL5ROR3V3PFPRONI7RBCJ5S5BRFF4SO5LBDUH3QEXBTY` | [Stellar Expert Explorer](https://stellar.expert/explorer/testnet/account/GCL7UUKY7EE3OL5ROR3V3PFPRONI7RBCJ5S5BRFF4SO5LBDUH3QEXBTY) | Deployer and authorized reporter account (software key) |
 
-### Verified Testnet Ledger Transactions
-- **Price Feed Initialization (`init: USD`)**: [`099a8a788c...`](https://stellar.expert/explorer/testnet/tx/099a8a788cd805a5999a882bbfe852c986e3b20930858a4169fd08a7f95b74a7)
-- **Maize Spot Feed Update (`price_upd: MAIZE`)**: [`864fe004fa...`](https://stellar.expert/explorer/testnet/tx/864fe004fab2fc55d1c67bd6922165f26be3bc372890e0720cb5aa9c3e76ef99)
-- **Weather Oracle Initialization (`w_init`)**: [`29a08689b8...`](https://stellar.expert/explorer/testnet/tx/29a08689b8707633224842d5b4b50707a87b6332ecd646e875bc5bb1637f53f8)
-- **Regional Telemetry Submission (`w_update: NG_KANO`)**: [`0d0f865736...`](https://stellar.expert/explorer/testnet/tx/0d0f865736071066b34404b85a65e2ee31e083bb71ad8ef2a26925d07ed2ef27)
-- **Node Collateral Staking (`stk_reg / stk_dep`)**: [`e17a4c9b10...`](https://stellar.expert/explorer/testnet/tx/e17a4c9b107633224842d5b4b50707a87b6332ecd646e875bc5bb1637f53f8)
+### Testnet Transactions
+- **Price Feed `initialize`**: [`099a8a788c...`](https://stellar.expert/explorer/testnet/tx/099a8a788cd805a5999a882bbfe852c986e3b20930858a4169fd08a7f95b74a7)
+- **Price Feed `add_reporter`**: [`ea0cb68b79...`](https://stellar.expert/explorer/testnet/tx/ea0cb68b798a73ccf1500d71e61e5352e7b6d3787dda1eaf42ffcb165b9c653d)
+- **Maize `set_price`**: [`864fe004fa...`](https://stellar.expert/explorer/testnet/tx/864fe004fab2fc55d1c67bd6922165f26be3bc372890e0720cb5aa9c3e76ef99)
+- **Weather Oracle `initialize`**: [`29a08689b8...`](https://stellar.expert/explorer/testnet/tx/29a08689b8707633224842d5b4b50707a87b6332ecd646e875bc5bb1637f53f8)
+- **Weather Oracle `add_reporter`**: [`8336749a29...`](https://stellar.expert/explorer/testnet/tx/8336749a2916fc5306f26c2b297b0246d9c1015a42d77c85c4f006cf87c1553c)
+- **`NG_KANO` `report_weather`**: [`0d0f865736...`](https://stellar.expert/explorer/testnet/tx/0d0f865736071066b34404b85a65e2ee31e083bb71ad8ef2a26925d07ed2ef27)
+- **Staking `initialize`**: [`28bf97ba32...`](https://stellar.expert/explorer/testnet/tx/28bf97ba32f83b0f68d9e8acf8a20b6d7ff4580da6a2d32c1886eb0181096d2a)
+
+No operator has registered or staked on the testnet staking contract yet.
 
 ---
 
@@ -72,7 +93,7 @@ flowchart TD
 
     subgraph OffChain["Off-Chain Relayer & Consensus Engine"]
         RELAYER["AgriFlow Oracle Relayer Daemon<br/>(services/oracle-relayer)"]
-        HSM["Hardware Nitro Enclave<br/>Ed25519 Signing Keys"]
+        HSM["Ed25519 Signer<br/>(HSM interface planned)"]
         MAD["Median Absolute Deviation (MAD)<br/>Outlier Filtering (>10%)"]
         PROMETHEUS["Prometheus Exporter (:9100)<br/>& K8s Health Probes (/healthz)"]
         NODECLI["@agriflow/node-cli<br/>Independent Validator Daemons"]
@@ -178,23 +199,8 @@ Visualizes annual harvest gluts vs. lean-season price dynamics to adjust loan re
 └──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 3. Decentralized Staking & Slashing Terminal
-Live validator node telemetry monitoring active stake, consensus voting weight, SLA uptime scores, and penalty history:
-
-```
-┌──────────────────────────────────────────────────────────────────────────────────────────┐
-│ VALIDATOR OPERATOR COLLATERAL STAKING POOL                                               │
-│ Total Staked Collateral: 45,000 XLM   Active Validators: 5   Slashing Threshold: > 5%    │
-├───────────────────────┬────────────┬──────────┬──────────┬─────────────┬─────────────────┤
-│ Node Identity         │ Stake (XLM)│ Weight   │ Uptime   │ Last Report │ Slashing Status │
-├───────────────────────┼────────────┼──────────┼──────────┼─────────────┼─────────────────┤
-│ GCL7UUKY...BTY (Encl) │ 15,000 XLM │ 33.3%    │ 99.98%   │ 42s ago     │ ✅ Normal (0%)  │
-│ GD81BCA7...91X (Kano) │ 10,000 XLM │ 22.2%    │ 99.85%   │ 112s ago    │ ✅ Normal (0%)  │
-│ GA59247E...L4M (Rift) │ 10,000 XLM │ 22.2%    │ 99.40%   │ 210s ago    │ ✅ Normal (0%)  │
-│ GB33190C...K7Q (West) │  5,000 XLM │ 11.1%    │ 98.90%   │ 280s ago    │ ✅ Normal (0%)  │
-│ GC98144A...82P (Mato) │  5,000 XLM │ 11.1%    │ 99.10%   │ 310s ago    │ ✅ Normal (0%)  │
-└───────────────────────┴────────────┴──────────┴──────────┴─────────────┴─────────────────┘
-```
+### 3. Staking & Slashing Panel (mock data)
+Shows operator stake, voting weight, uptime and slashing history. It currently renders sample operators from `OracleStakingSection.tsx`; wiring it to the on-chain `oracle-staking` contract is an open task.
 
 ---
 
@@ -360,13 +366,13 @@ The oracle relayer daemon (`services/oracle-relayer`) provides native Prometheus
 ```bash
 cargo test --manifest-path contracts/Cargo.toml --workspace --verbose
 ```
-*Results: 20 passed across `agri-price-feed` (7 tests), `weather-risk-oracle` (7 tests), and `oracle-staking` (6 tests).*
+*Results: 21 passed across `agri-price-feed` (7 tests), `weather-risk-oracle` (7 tests), and `oracle-staking` (7 tests).*
 
 ### 2. Monorepo TypeScript & Integration Tests (Vitest)
 ```bash
 pnpm test
 ```
-*Results: 29 test suites / 90 tests passed with 100% success rate across SDK, types, relayer, and CLI.*
+*Results: 29 test files / 90 tests passed across SDK, types, relayer, and CLI (Node.js 20, as in CI).*
 
 ### 3. WASM Compilation & Full Monorepo Build
 ```bash
@@ -377,12 +383,18 @@ pnpm run build
 
 ---
 
+## 🤝 Contributing via Stellar Wave
+
+This repository takes part in the [Drips Stellar Wave](https://www.drips.network/wave) program. Issues open for Wave contributors carry the [`Stellar Wave`](https://github.com/Stellar-AgriFlow/agriflow-oracle-network/issues?q=is%3Aissue+is%3Aopen+label%3A%22Stellar+Wave%22) label plus a `complexity:` label. Read [CONTRIBUTING.md](./CONTRIBUTING.md#-stellar-wave-contributors) for how assignment and review work before you request an issue.
+
+---
+
 ## 📜 Governance, Standards & Ecosystem Security
 
 - **Ecosystem Standard**: Conforms to Stellar SEP-0001 [`apps/oracle-dashboard/public/.well-known/stellar.toml`](./apps/oracle-dashboard/public/.well-known/stellar.toml)
 - **Code of Conduct**: [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
 - **Contributing Guidelines**: [CONTRIBUTING.md](./CONTRIBUTING.md)
-- **Security Policy & Bug Bounty**: [SECURITY.md](./SECURITY.md)
+- **Security Policy**: [SECURITY.md](./SECURITY.md)
 - **Changelog**: [CHANGELOG.md](./CHANGELOG.md)
 - **License**: [Apache 2.0 License](./LICENSE)
 

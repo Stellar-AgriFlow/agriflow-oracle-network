@@ -20,7 +20,7 @@ The AgriFlow Oracle Network is a decentralized, tamper-resistant commodity bench
 │                                                                             │
 │  ┌───────────────────────────────────────────────────────────────────────┐  │
 │  │  Validator Node Operators (@agriflow/node-cli)                        │  │
-│  │  - Hardware Security Module (HSM) / AWS Nitro Enclave Key Signing     │  │
+│  │  - Ed25519 software signer (HSM / Nitro Enclave signing: planned)     │  │
 │  │  - Median Absolute Deviation (MAD) Outlier Filtering (>10% deviance)   │  │
 │  │  - Exponentially Weighted Moving Average (EWMA) Volatility Tracking   │  │
 │  │  - Prometheus Telemetry Exporter (/metrics, /healthz, /ready)         │  │

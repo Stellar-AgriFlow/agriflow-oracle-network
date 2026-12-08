@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- Removed duplicated `#![cfg(test)]` attributes in contract test modules so `cargo clippy --all-targets -D warnings` passes.
+- README: replaced an invalid staking transaction link with the real `initialize` transaction, listed every testnet transaction by its actual function, and corrected the contract test count (21).
+
+### Changed
+- README: added a Project Status section that separates implemented features from mocked ones (staking SDK client, dashboard staking data, HSM signer).
+- Docs and `stellar.toml`: hardware enclave signing is now described as planned, not in use.
+- SECURITY.md: GitHub Private Vulnerability Reporting is the reporting channel; removed the unreachable noreply contact and the unbacked bounty promise; set realistic response targets.
+- CONTRIBUTING.md: added Stellar Wave contributor guidelines (labels, assignment, PR and review expectations).
+
 ## [0.1.0] - 2026-11-04
 
 ### Added
