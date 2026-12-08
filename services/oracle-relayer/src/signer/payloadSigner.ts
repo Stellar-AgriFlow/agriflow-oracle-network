@@ -48,7 +48,7 @@ export class ReporterPayloadSigner {
    */
   sign(data: any): SignedPayload {
     const hash = ReporterPayloadSigner.hashPayload(data);
-    const signature = this.keypair.sign(hash);
+    const signature = Buffer.from(this.keypair.sign(hash));
     const timestamp = Math.floor(Date.now() / 1000);
 
     return {

@@ -62,7 +62,7 @@ export class HsmMockSigner {
 
     const serialized = JSON.stringify(data);
     const dataHash = crypto.createHash('sha256').update(serialized).digest();
-    const signature = kp.sign(dataHash);
+    const signature = Buffer.from(kp.sign(dataHash));
 
     this.recordAudit('SIGN_PAYLOAD', dataHash.toString('hex'));
 
